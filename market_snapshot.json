@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_period": "2026-12",
-  "generated_at": "2026-12-26T14:00:00+03:00",
+  "generated_at": "2026-12-26T15:44:10+03:00",
   "currency_base": "TRY",
   "macro": {
     "policy_rate_pct": null,
@@ -27,7 +27,16 @@
   "time_deposits": [],
   "data_quality": {
     "is_complete": false,
-    "missing_fields": ["macro", "bist_equities", "tefas_funds", "gold", "fx", "time_deposits"],
-    "warnings": ["İlk kurulum dosyası; canlı piyasa otomasyonu henüz bağlanmadı."]
+    "missing_fields": [
+      "macro",
+      "bist_equities",
+      "tefas_funds",
+      "gold",
+      "fx",
+      "time_deposits"
+    ],
+    "warnings": [
+      "Eksik veri alanları nedeniyle güvenli mod aktif; canlı kaynak bağlanana kadar kesin alım sinyali üretilmemelidir."
+    ]
   }
 }

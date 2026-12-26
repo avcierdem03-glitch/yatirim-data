@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_period": "2026-12",
-  "generated_at": "2026-12-26T16:03:00+03:00",
+  "generated_at": "2026-12-26T16:07:12+03:00",
   "currency_base": "TRY",
   "macro": {
     "policy_rate_pct": null,
@@ -13,14 +13,14 @@
   "bist_equities": [],
   "tefas_funds": [],
   "gold": {
-    "gram_try": null,
-    "gram_buy_try": null,
-    "gram_sell_try": null,
-    "spread_pct": null,
-    "ounce_usd": null,
+    "gram_try": 6054.12,
+    "gram_buy_try": 6005.69,
+    "gram_sell_try": 6102.55,
+    "spread_pct": 1.6,
+    "ounce_usd": 3646.7,
     "bank_gold_spread_pct": null,
     "gold_fund_ref_code": null,
-    "source": "Piyasa Beslemesi",
+    "source": "open.er-api.com + yahoo-gc-f",
     "as_of_date": "2026-12-26"
   },
   "fx": [
@@ -62,7 +62,6 @@
       "macro",
       "bist_equities",
       "tefas_funds",
-      "gold",
       "time_deposits"
     ],
     "warnings": [

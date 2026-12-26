@@ -1,0 +1,60 @@
+name: Gunluk Market Snapshot Guncelle
+
+on:
+  schedule:
+    # Her gun UTC 06:00 (Turkiye saati 09:00)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bagimliliklari kur
+        run: |
+          pip install --quiet jsonschema
+
+      - name: market_snapshot.json guncelle
+        run: |
+          python scripts/update_snapshot.py
+
+      - name: JSON semasini dogrula (varsa)
+        run: |
+          python -c "
+          import json, os
+          from jsonschema import validate
+          data = json.load(open('market_snapshot.json', encoding='utf-8'))
+          if os.path.exists('market_snapshot.schema.json'):
+              schema = json.load(open('market_snapshot.schema.json', encoding='utf-8'))
+              validate(instance=data, schema=schema)
+              print('Sema dogrulamasi basarili.')
+          else:
+              required = ['schema_version','snapshot_period','generated_at','currency_base','macro','bist_equities','tefas_funds','gold','fx','time_deposits','data_quality']
+              missing = [k for k in required if k not in data]
+              assert not missing, f'Eksik anahtarlar: {missing}'
+              print('Temel alan dogrulamasi basarili.')
+          "
+
+      - name: Degisiklik varsa commit et
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_snapshot.json
+          if git diff --cached --quiet; then
+            echo "Degisiklik yok, commit atlandi."
+          else
+            git commit -m "chore: market_snapshot.json guncellendi ($(date -u +%Y-%m-%d))"
+            git push
+          fi

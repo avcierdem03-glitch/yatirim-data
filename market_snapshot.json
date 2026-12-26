@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_period": "2026-12",
-  "generated_at": "2026-12-26T15:44:10+03:00",
+  "generated_at": "2026-12-26T15:52:28+03:00",
   "currency_base": "TRY",
   "macro": {
     "policy_rate_pct": null,
@@ -23,7 +23,38 @@
     "source": "Piyasa Beslemesi",
     "as_of_date": "2026-12-26"
   },
-  "fx": [],
+  "fx": [
+    {
+      "pair": "USD/TRY",
+      "code": "USD",
+      "rate_try": 51.6369,
+      "buy_try": 51.4303,
+      "sell_try": 51.8434,
+      "spread_pct": 0.8,
+      "source": "open.er-api.com",
+      "as_of_date": "2026-12-26"
+    },
+    {
+      "pair": "EUR/TRY",
+      "code": "EUR",
+      "rate_try": 55.2456,
+      "buy_try": 55.0246,
+      "sell_try": 55.4665,
+      "spread_pct": 0.8,
+      "source": "open.er-api.com",
+      "as_of_date": "2026-12-26"
+    },
+    {
+      "pair": "GBP/TRY",
+      "code": "GBP",
+      "rate_try": 65.9718,
+      "buy_try": 65.7079,
+      "sell_try": 66.2357,
+      "spread_pct": 0.8,
+      "source": "open.er-api.com",
+      "as_of_date": "2026-12-26"
+    }
+  ],
   "time_deposits": [],
   "data_quality": {
     "is_complete": false,
@@ -32,7 +63,6 @@
       "bist_equities",
       "tefas_funds",
       "gold",
-      "fx",
       "time_deposits"
     ],
     "warnings": [

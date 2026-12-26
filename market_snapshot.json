@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_period": "2026-12",
+  "generated_at": "2026-12-26T14:00:00+03:00",
+  "currency_base": "TRY",
+  "macro": {
+    "policy_rate_pct": null,
+    "cpi_yoy_pct": null,
+    "core_cpi_yoy_pct": null,
+    "source": "TCMB / TÜİK (ilk kurulum)",
+    "as_of_date": "2026-12-26"
+  },
+  "bist_equities": [],
+  "tefas_funds": [],
+  "gold": {
+    "gram_try": null,
+    "gram_buy_try": null,
+    "gram_sell_try": null,
+    "spread_pct": null,
+    "ounce_usd": null,
+    "bank_gold_spread_pct": null,
+    "gold_fund_ref_code": null,
+    "source": "Piyasa Beslemesi",
+    "as_of_date": "2026-12-26"
+  },
+  "fx": [],
+  "time_deposits": [],
+  "data_quality": {
+    "is_complete": false,
+    "missing_fields": ["macro", "bist_equities", "tefas_funds", "gold", "fx", "time_deposits"],
+    "warnings": ["İlk kurulum dosyası; canlı piyasa otomasyonu henüz bağlanmadı."]
+  }
+}

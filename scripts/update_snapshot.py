@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 import urllib.error
 import urllib.request
@@ -25,15 +27,32 @@ def fetch_json(url: str) -> dict[str, Any] | None:
             parsed = json.loads(raw)
             return parsed if isinstance(parsed, dict) else None
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
-        print(f"Uyari: {url} alinamadI ({exc})")
+        print(f"Uyari: {url} alinamadi ({exc})")
         return None
 
 
+def fetch_xau_usd_stooq() -> float | None:
+    url = "https://stooq.com/q/l/?s=xauusd&f=sd2t2ohlcv&h&e=csv"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; YatirimDataUpdater/1.0)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SEC) as resp:
+            text = resp.read().decode("utf-8", errors="replace")
+        rows = list(csv.DictReader(io.StringIO(text)))
+        if not rows:
+            return None
+        close_val = rows[0].get("Close")
+        if close_val and close_val not in ("N/D", ""):
+            val = float(close_val)
+            return val if val > 0 else None
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"Uyari: Stooq XAU/USD alinamadi ({exc})")
+    return None
+
+
 def fetch_fx_and_gold(today_str: str) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
-    """
-    1) open.er-api.com uzerinden TRY bazli kurlari ve XAU (varsa) degerini dener.
-    2) Eksik kalirsa frankfurter.app uzerinden EUR/TRY ve USD/TRY tamamlamayi dener.
-    """
     rates_try: dict[str, float] = {}
     source_labels: list[str] = []
     as_of_date = today_str
@@ -44,7 +63,6 @@ def fetch_fx_and_gold(today_str: str) -> tuple[list[dict[str, Any]], dict[str, A
         for code in ("USD", "EUR", "GBP", "XAU"):
             val = raw_rates.get(code)
             if isinstance(val, (int, float)) and val > 0:
-                # TRY bazinda 1 TRY = val code -> 1 code = 1/val TRY
                 rates_try[code] = round(1.0 / float(val), 6)
         if rates_try:
             source_labels.append("open.er-api.com")
@@ -56,7 +74,6 @@ def fetch_fx_and_gold(today_str: str) -> tuple[list[dict[str, Any]], dict[str, A
             except ValueError:
                 pass
 
-    # Eksik majör kurlar icin yedek kaynak
     needed_fx = [c for c in ("USD", "EUR", "GBP") if c not in rates_try]
     if needed_fx:
         symbols = ",".join(needed_fx)
@@ -89,6 +106,7 @@ def fetch_fx_and_gold(today_str: str) -> tuple[list[dict[str, Any]], dict[str, A
     gold_patch: dict[str, Any] | None = None
     usd_try = rates_try.get("USD")
     xau_try = rates_try.get("XAU")
+
     if xau_try is not None and xau_try > 0:
         ounce_usd = round(xau_try / usd_try, 2) if (usd_try and usd_try > 0) else None
         gram_mid = xau_try / TROY_OUNCE_GRAMS
@@ -101,6 +119,20 @@ def fetch_fx_and_gold(today_str: str) -> tuple[list[dict[str, Any]], dict[str, A
             "source": " + ".join(dict.fromkeys(source_labels)) or "Gold/FX API",
             "as_of_date": as_of_date,
         }
+    else:
+        ounce_usd = fetch_xau_usd_stooq()
+        if ounce_usd is not None and usd_try is not None and usd_try > 0:
+            gram_mid = (ounce_usd * usd_try) / TROY_OUNCE_GRAMS
+            gold_sources = list(dict.fromkeys(source_labels + ["stooq.com"]))
+            gold_patch = {
+                "gram_try": round(gram_mid, 2),
+                "gram_buy_try": round(gram_mid * 0.992, 2),
+                "gram_sell_try": round(gram_mid * 1.008, 2),
+                "spread_pct": 1.6,
+                "ounce_usd": round(ounce_usd, 2),
+                "source": " + ".join(gold_sources),
+                "as_of_date": as_of_date,
+            }
 
     return fx_entries, gold_patch
 

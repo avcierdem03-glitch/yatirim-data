@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_period": "2026-12",
-  "generated_at": "2026-12-28T09:59:29+03:00",
+  "generated_at": "2026-12-29T10:02:05+03:00",
   "currency_base": "TRY",
   "macro": {
     "policy_rate_pct": null,
@@ -13,46 +13,46 @@
   "bist_equities": [],
   "tefas_funds": [],
   "gold": {
-    "gram_try": 6013.51,
-    "gram_buy_try": 5965.4,
-    "gram_sell_try": 6061.61,
+    "gram_try": 6026.75,
+    "gram_buy_try": 5978.54,
+    "gram_sell_try": 6074.96,
     "spread_pct": 1.6,
-    "ounce_usd": 3621.3,
+    "ounce_usd": 3628.9,
     "bank_gold_spread_pct": null,
     "gold_fund_ref_code": null,
     "source": "open.er-api.com + yahoo-gc-f",
-    "as_of_date": "2026-12-28"
+    "as_of_date": "2026-12-29"
   },
   "fx": [
     {
       "pair": "USD/TRY",
       "code": "USD",
-      "rate_try": 51.6502,
-      "buy_try": 51.4436,
-      "sell_try": 51.8568,
+      "rate_try": 51.6556,
+      "buy_try": 51.4489,
+      "sell_try": 51.8622,
       "spread_pct": 0.8,
       "source": "open.er-api.com",
-      "as_of_date": "2026-12-28"
+      "as_of_date": "2026-12-29"
     },
     {
       "pair": "EUR/TRY",
       "code": "EUR",
-      "rate_try": 55.2547,
-      "buy_try": 55.0337,
-      "sell_try": 55.4757,
+      "rate_try": 55.142,
+      "buy_try": 54.9214,
+      "sell_try": 55.3626,
       "spread_pct": 0.8,
       "source": "open.er-api.com",
-      "as_of_date": "2026-12-28"
+      "as_of_date": "2026-12-29"
     },
     {
       "pair": "GBP/TRY",
       "code": "GBP",
-      "rate_try": 66.0502,
-      "buy_try": 65.786,
-      "sell_try": 66.3144,
+      "rate_try": 65.9892,
+      "buy_try": 65.7252,
+      "sell_try": 66.2531,
       "spread_pct": 0.8,
       "source": "open.er-api.com",
-      "as_of_date": "2026-12-28"
+      "as_of_date": "2026-12-29"
     }
   ],
   "time_deposits": [],
